@@ -1,0 +1,198 @@
+/* Bargain Beacon: a light, high-contrast board. Big prices, red discount
+   badges and green NEW LOW badges, so a deal reads at a glance even small. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #16181d;
+  background: #f6f2ea;
+}
+
+a { color: #0b5d3b; }
+
+.masthead {
+  background: #14161c;
+  color: #fff;
+  padding: 28px 0 24px;
+}
+
+.masthead-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.brand { margin: 0 0 6px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; font-size: 14px; }
+.brand a { color: #ffc53d; text-decoration: none; }
+
+.masthead h1 {
+  margin: 0 0 8px;
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.tagline { margin: 0; max-width: 760px; color: #d7dae0; font-size: 17px; }
+
+main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 20px 40px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: end;
+  background: #fff;
+  border: 1px solid #e3ddd0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.controls label { font-size: 13px; font-weight: 700; color: #555; display: grid; gap: 4px; }
+.controls label.search { flex: 1 1 260px; }
+
+.controls input,
+.controls select {
+  font: inherit;
+  font-size: 15px;
+  padding: 8px 10px;
+  border: 1px solid #c9c2b2;
+  border-radius: 8px;
+  background: #fff;
+  color: #16181d;
+}
+
+.count { margin: 4px 2px 12px; color: #555; font-size: 15px; }
+
+.summary {
+  margin: 0 0 10px;
+  padding: 10px 14px;
+  background: #14161c;
+  color: #fff;
+  border-radius: 10px;
+  font-size: 15px;
+}
+.summary strong { color: #ffc53d; }
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e3ddd0;
+  border-radius: 12px;
+  padding: 14px 16px 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-top { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+
+.badge {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: #fff;
+}
+
+.verdict-low { background: #0b7a3e; }
+.verdict-strong { background: #b35400; }
+.verdict-fair { background: #5b6470; }
+
+.off {
+  font-size: 15px;
+  font-weight: 800;
+  color: #c81e1e;
+}
+
+.card h3 { margin: 0 0 2px; font-size: 17px; line-height: 1.3; }
+.card h3 a { color: inherit; text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+
+.meta { margin: 0 0 8px; color: #555; font-size: 14px; }
+
+.price { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.01em; }
+.price s { font-size: 16px; font-weight: 600; color: #888; margin-left: 6px; }
+.price.big { font-size: 34px; }
+
+.save { margin: 2px 0 8px; font-weight: 700; color: #0b7a3e; }
+.save.big { font-size: 18px; }
+
+.checked, .source { margin: 0; font-size: 12.5px; color: #666; }
+.source { margin-bottom: 10px; }
+
+.go { margin: auto 0 0; padding-top: 8px; font-weight: 700; }
+.go a { color: #0b5d3b; }
+.go.big { font-size: 18px; }
+
+.empty { grid-column: 1 / -1; background: #fff; border: 1px solid #e3ddd0; border-radius: 12px; padding: 24px; }
+
+.back { margin: 0 0 12px; }
+
+.detail {
+  background: #fff;
+  border: 1px solid #e3ddd0;
+  border-radius: 12px;
+  padding: 20px 22px;
+  max-width: 760px;
+}
+
+.detail h1 { margin: 6px 0 4px; font-size: 30px; line-height: 1.2; }
+.detail .why { font-size: 16px; }
+
+.detail dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 18px;
+  margin: 16px 0;
+}
+.detail dt { font-weight: 700; }
+.detail dd { margin: 0; }
+
+.compare {
+  background: #fff;
+  border: 1px solid #e3ddd0;
+  border-radius: 12px;
+  padding: 16px 22px;
+  margin-top: 14px;
+  max-width: 760px;
+}
+.compare h2 { margin: 0 0 8px; font-size: 19px; }
+.compare ul { margin: 0 0 8px; padding-left: 20px; }
+.compare-note { margin: 0; color: #555; }
+
+footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+  color: #555;
+  font-size: 14px;
+}
+footer p { max-width: 760px; }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .masthead h1 { font-size: 32px; }
+}
+
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr; }
+  .masthead h1 { font-size: 28px; }
+  .controls { flex-direction: column; align-items: stretch; }
+  .controls label.search { flex: none; }
+  .detail h1 { font-size: 24px; }
+}
