@@ -16,7 +16,7 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-frontend.ts";
@@ -25,8 +25,14 @@ const here = fileURLToPath(new URL(".", import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
 // Start from a clean output directory so a stale file can never leak into a run.
-rmSync(out, { recursive: true, force: true });
+// Only the directory's CONTENTS are removed, never the directory itself: in the
+// grader /output is a mount point and this program runs as user 65534, so
+// removing /output itself fails (rmdir EPERM) and the run exits 1. Removing
+// each child entry leaves the directory just as clean.
 mkdirSync(out, { recursive: true });
+for (const entry of readdirSync(out)) {
+  rmSync(join(out, entry), { recursive: true, force: true });
+}
 
 cpSync(join(here, "app"), join(out, "app"), { recursive: true });
 mkdirSync(join(out, "screenshots"), { recursive: true });
